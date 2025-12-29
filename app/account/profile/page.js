@@ -9,6 +9,15 @@ export const metadata = {
 
 export default async function Page() {
   const session = await auth();
+
+  if (!session) {
+    return (
+      <div>
+        <h2>You must be logged in to view this page.</h2>
+      </div>
+    );
+  }
+
   const guest = await getGuest(session.user.email);
 
   // CHANGE

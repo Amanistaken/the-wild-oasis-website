@@ -7,7 +7,7 @@ import { useFormStatus } from "react-dom";
 
 function ReservationForm({ cabin, user }) {
   // CHANGE
-  const { range, resetRange } = useReservation;
+  const { range, resetRange } = useReservation();
   const { maxCapacity, regularPrice, discount, id } = cabin;
 
   const startDate = range.from;
@@ -21,7 +21,7 @@ function ReservationForm({ cabin, user }) {
     endDate,
     numNights,
     cabinPrice,
-    cabindId: id,
+    cabinId: id,
   };
 
   const createBookingWithData = createBooking.bind(null, bookingData);
@@ -94,23 +94,15 @@ function ReservationForm({ cabin, user }) {
 
 function Button() {
   const { pending } = useFormStatus();
-  {
-    pending ? (
-      <button
-        disabled={pending}
-        className="bg-accent-500 px-8 py-4 text-primary-800 font-semibold hover:bg-accent-600 transition-all disabled:cursor-not-allowed disabled:bg-gray-500 disabled:text-gray-300"
-      >
-        reserving...
-      </button>
-    ) : (
-      <button
-        disabled={pending}
-        className="bg-accent-500 px-8 py-4 text-primary-800 font-semibold hover:bg-accent-600 transition-all disabled:cursor-not-allowed disabled:bg-gray-500 disabled:text-gray-300"
-      >
-        Reserve now
-      </button>
-    );
-  }
+
+  return (
+    <button
+      disabled={pending}
+      className="bg-accent-500 px-8 py-4 text-primary-800 font-semibold hover:bg-accent-600 transition-all disabled:cursor-not-allowed disabled:bg-gray-500 disabled:text-gray-300"
+    >
+      {pending ? "Reserving..." : "Reserve now"}
+    </button>
+  );
 }
 
 export default ReservationForm;
